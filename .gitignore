@@ -1,0 +1,7 @@
+.build/
+.DS_Store
+# Informes de fallo en bruto: identifican al equipo.
+evidencia/
+# Datos de las pruebas.
+resultados/
+copias/
