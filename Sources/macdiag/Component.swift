@@ -70,7 +70,7 @@ struct Gauge {
 /// Una tarjeta: el nivel, los valores que cambian a cada momento, los que cambian despacio y todo lo demás.
 struct LiveCard {
     enum Kind: String { case cpu = "CPU", gpu = "GPU", memory = "Memoria", battery = "Batería", ssd = "SSD", system = "Sistema"
-        case power = "Potencia", ane = "ANE", network = "Red"
+        case power = "Potencia", ane = "ANE", network = "Red", apps = "Apps con más memoria"
     }
     let kind: Kind
     var gauge: Gauge? = nil
@@ -111,7 +111,7 @@ struct LiveReading {
 // MARK: Formatos
 
 func grouped(_ value: Int64) -> String { value.formatted(.number.locale(Locale(identifier: "es_ES"))) }
-private func gigabytes(_ bytes: Double) -> String { num(bytes / 1_073_741_824, 1) + " GB" }
+func gigabytes(_ bytes: Double) -> String { num(bytes / 1_073_741_824, 1) + " GB" }
 private func megabytes(_ bytes: Int64) -> String { "\(num(Double(bytes) / 1_048_576, 1)) MB" }
 private func celsius(_ value: Double?) -> String? { value.map { num($0, 1) + " °C" } }
 private func speed(_ bytesPerSecond: Double, decimals: Int = 1) -> String { num(bytesPerSecond / 1e6, decimals) + " MB/s" }

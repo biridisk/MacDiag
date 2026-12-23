@@ -13,7 +13,8 @@
 ![Estado](docs/estado.png)
 
 ## Qué hace
-- **Estado**: CPU, GPU, Neural Engine, memoria, potencia, batería, SSD y red en vivo.
+- **Estado**: CPU, GPU, Neural Engine, memoria, potencia, batería, SSD y red en vivo. También las apps que más memoria
+  ocupan y, con la barra de menús activa, cuáles no paran de crecer.
 - **Pruebas**: estabilidad, estrés de CPU y GPU, memoria, Neural Engine y SSD. Comprueban los resultados y cuentan errores.
 - **Resultados**: historial por tipo de prueba, con gráficas.
 - **Barra de menús**: lo principal siempre a la vista, con un panel en vivo.
@@ -25,7 +26,8 @@ La barra enseña memoria, CPU, GPU y batería. Al pulsarla se abre el panel, con
 
 ## Tiempo real con bajo consumo
 - **Una lectura por segundo** de CPU, GPU, memoria, SSD y red, y cada dos segundos de la batería.
-- **Solo cuando hace falta**: la ventana deja de leer si no está a la vista, y la barra, si la pantalla está apagada.
+- **Solo cuando hace falta**: la ventana deja de leer si no está a la vista, y la barra, si la pantalla está apagada,
+  salvo la memoria por app, que mide cada 10 minutos.
 - **Un solo redibujado por segundo**: la barra y el panel comparten las mismas lecturas, y la barra no se redibuja si nada cambia.
 - **Ligera**: medido en un MacBook Air M4, la barra usa en torno al 1 % de un núcleo (el 4 % con el panel abierto) y unos 70 MB
   de memoria.

@@ -5,7 +5,7 @@
 # Los datos están aparte, en ~/Library/Application Support/MacDiag, y no se tocan.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="1.0.4"
+VERSION="1.0.5"
 APP=".build/MacDiag.app"
 INSTALADA="/Applications/MacDiag.app"
 

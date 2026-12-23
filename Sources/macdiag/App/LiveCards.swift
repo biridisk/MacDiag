@@ -67,7 +67,9 @@ final class LiveReadings {
         busy.subtract(due)
         var latest = readings
         for (component, read, reading) in results {
-            readers[component] = read
+            // Solo la primera vez: Swift envuelve la función al sacarla de la tupla, y guardarla en cada lectura sumaba una
+            // capa por segundo hasta agotar la pila.
+            if readers[component] == nil { readers[component] = read }
             latest[component] = reading
             if component == .soc { addTrends(reading, at: now) }
             readAt[component] = now
@@ -97,6 +99,7 @@ private extension LiveCard.Kind {
         case .power: "bolt"
         case .ane: "brain"
         case .network: "network"
+        case .apps: "square.stack.3d.up"
         }
     }
     var color: Color {
@@ -134,6 +137,7 @@ struct LiveCards: View {
                 Level(kind: .memory, live: live, detailed: detailed, columns: 2)
             }
             .cardStyle(padding: gap)
+            AppMemoryCard(detailed: detailed)
             Level(kind: .power, live: live, detailed: detailed, columns: 2).cardStyle(padding: gap)
             HStack(alignment: .top, spacing: gap) {
                 ForEach([LiveCard.Kind.battery, .ssd], id: \.self) {
@@ -330,7 +334,7 @@ struct Failures: View {
 }
 
 /// La misma cabecera en todas las tarjetas: icono, nombre y porcentaje.
-private struct CardTitle: View {
+struct CardTitle: View {
     let kind: LiveCard.Kind
     let card: LiveCard?
     let detailed: Bool
@@ -490,7 +494,7 @@ struct DetailsButton<Content: View, Label: View>: View {
     }
 }
 
-private struct IndicatorRow: View {
+struct IndicatorRow: View {
     let indicator: Indicator
     let showsNote: Bool
     var swatch: Color?

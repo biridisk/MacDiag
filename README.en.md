@@ -15,7 +15,8 @@
 ![Status](docs/estado.png)
 
 ## What it does
-- **Estado** (status): live CPU, GPU, Neural Engine, memory, power, battery, SSD and network.
+- **Estado** (status): live CPU, GPU, Neural Engine, memory, power, battery, SSD and network. Also the apps using the
+  most memory and, with the menu bar item on, which ones keep growing.
 - **Pruebas** (tests): stability, CPU and GPU stress, memory, Neural Engine and SSD. They check results and count errors.
 - **Resultados** (results): history by test type, with charts.
 - **Menu bar**: the key figures always in view, with a live panel.
@@ -27,7 +28,8 @@ The menu bar shows memory, CPU, GPU and battery. Click it to open the panel with
 
 ## Real time, low overhead
 - **One reading per second** for CPU, GPU, memory, SSD and network, and every two seconds for the battery.
-- **Only when needed**: the window stops reading when it isn't visible, and the menu bar when the display is asleep.
+- **Only when needed**: the window stops reading when it isn't visible, and the menu bar when the display is asleep,
+  except for memory per app, measured every 10 minutes.
 - **A single redraw per second**: the menu bar and the panel share the same readings, and the bar isn't redrawn if nothing changes.
 - **Light**: measured on an M4 MacBook Air, the menu bar uses around 1 % of one core (4 % with the panel open) and about 70 MB
   of memory.

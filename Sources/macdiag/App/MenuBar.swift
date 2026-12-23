@@ -68,6 +68,16 @@ private final class MenuBarDelegate: NSObject, NSApplicationDelegate, NSPopoverD
         Task {
             await live.run([.soc, .memory, .battery, .ssd, .network]) { show(BarContent(live)) }
         }
+        Task.detached(priority: .utility) {
+            while !Task.isCancelled {
+                // Si falla, «Estado» avisa de que nadie está midiendo.
+                do {
+                    var log = try AppMemoryLog(baseDir: defaultDataDir)
+                    try log.add(readAppMemory())
+                } catch { NSLog("Memoria de las apps: %@", describe(error)) }
+                try? await Task.sleep(for: .seconds(AppMemoryLog.secondsBetweenSamples), tolerance: .seconds(30))
+            }
+        }
     }
 
     private func show(_ content: BarContent) {
